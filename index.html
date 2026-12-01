@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="no">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Skanskamaskin</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Ikon for iPhone/iPad -->
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 
 <body>
+
   <h2>Åpner maskindokumentasjon...</h2>
 
   <script>
@@ -49,12 +59,32 @@
         }
 
       } catch (error) {
+        console.error(error);
+
         document.body.innerHTML =
           "<h2>Kunne ikke lese maskinregisteret.</h2>";
       }
     }
 
     finnMaskin();
+
+    // Registrerer Service Worker for PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .then(() => {
+            console.log("Service Worker registrert");
+          })
+          .catch(error => {
+            console.error(
+              "Service Worker kunne ikke registreres:",
+              error
+            );
+          });
+      });
+    }
   </script>
+
 </body>
 </html>
