@@ -1,1 +1,25 @@
-
+{
+  "machines": [
+    {
+      "id": "4135104",
+      "type": "Transformator",
+      "name": "Trafo 1",
+      "status": "Aktiv",
+      "documentationUrl": ""
+    },
+    {
+      "id": "4135122",
+      "type": "Transformator",
+      "name": "Trafo 2",
+      "status": "Aktiv",
+      "documentationUrl": ""
+    },
+    {
+      "id": "4135160",
+      "type": "Transformator",
+      "name": "Trafo 3",
+      "status": "Aktiv",
+      "documentationUrl": ""
+    }
+  ]
+}
